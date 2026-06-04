@@ -12,6 +12,8 @@ import InvestorRelations from './pages/InvestorRelations';
 import Notices from './pages/Notices';
 import Careers from './pages/Careers';
 import Contact from './pages/Contact';
+import FairPracticeCode from './pages/FairPracticeCode';
+import ScheduleOfCharges from './pages/ScheduleOfCharges';
 import PublicNoticeModal from './components/PublicNoticeModal';
 
 // Stylized geometric orange logo
@@ -133,6 +135,8 @@ function App() {
             <Route path="/notices" element={<Notices />} />
             <Route path="/careers" element={<Careers />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/fair-practice-code" element={<FairPracticeCode />} />
+            <Route path="/schedule-of-charges" element={<ScheduleOfCharges />} />
           </Routes>
         </main>
 

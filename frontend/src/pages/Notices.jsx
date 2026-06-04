@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Bell, Newspaper, Calendar } from 'lucide-react';
 
 function Notices() {
@@ -59,7 +60,6 @@ function Notices() {
                 <p>Coming Soon</p>
               </div>
               <button 
-                disabled 
                 className="disclosure-btn"
                 onClick={() => alert('Financial documents are coming soon!')}
               >
@@ -73,12 +73,17 @@ function Notices() {
                 <h3>Non-Financial</h3>
                 <p>Fair Practice Code</p>
               </div>
-              <button 
+              <Link 
+                to="/fair-practice-code"
                 className="disclosure-btn"
-                onClick={() => alert('Fair Practice Code document is coming soon!')}
+                style={{
+                  display: 'inline-block',
+                  textAlign: 'center',
+                  textDecoration: 'none'
+                }}
               >
                 View Document
-              </button>
+              </Link>
             </div>
 
             {/* Card 3: Schedule of Charges */}
@@ -87,12 +92,17 @@ function Notices() {
                 <h3>Schedule of Charges</h3>
                 <p></p>
               </div>
-              <button 
+              <Link 
+                to="/schedule-of-charges"
                 className="disclosure-btn"
-                onClick={() => alert('Schedule of Charges document is coming soon!')}
+                style={{
+                  display: 'inline-block',
+                  textAlign: 'center',
+                  textDecoration: 'none'
+                }}
               >
                 View Document
-              </button>
+              </Link>
             </div>
 
             {/* Card 4: Notice under SARFAESI Act-2002 */}
@@ -102,7 +112,6 @@ function Notices() {
                 <p>Coming Soon</p>
               </div>
               <button 
-                disabled 
                 className="disclosure-btn"
                 onClick={() => alert('Notice under SARFAESI Act-2002 is coming soon!')}
               >

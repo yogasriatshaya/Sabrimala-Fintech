@@ -927,13 +927,13 @@ p { color: var(--text-muted); margin-bottom: 1rem; }
 }
 
 .disclosure-btn:disabled {
-  background-color: #94A3B8;
+  background-color: #F97316;
   cursor: not-allowed;
   opacity: 0.7;
 }
 
 .disclosure-btn:disabled:hover {
-  background-color: #94A3B8;
+  background-color: #F97316;
   transform: none;
 }
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 import { Target, Compass, Award, ShieldCheck, Star, Crown, Briefcase, TrendingUp, Sparkles, Linkedin, FileText, Download } from 'lucide-react';
 
 function CountUp({ end, duration = 2000, prefix = '', suffix = '' }) {
@@ -43,6 +44,7 @@ function CountUp({ end, duration = 2000, prefix = '', suffix = '' }) {
 
 function About() {
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const navigate = useNavigate();
 
   const events = [
     {
@@ -90,31 +92,29 @@ function About() {
   const notices = [
     {
       id: 1,
-      title: "Annual General Meeting Notice 2024-25",
-      date: "March 15, 2025",
-      type: "Notice",
-      size: "2.4 MB"
+      title: "Financial",
+      subtitle: "Coming Soon",
+      btnClass: "view-doc-btn"
     },
     {
       id: 2,
-      title: "Corporate Governance Report Q3",
-      date: "January 10, 2025",
-      type: "Publication",
-      size: "1.8 MB"
+      title: "Non-Financial",
+      subtitle: "Fair Practice Code",
+      btnClass: "view-doc-btn",
+      link: "/fair-practice-code"
     },
     {
       id: 3,
-      title: "Fair Practice Code",
-      date: "Coming Soon",
-      type: "Policy",
-      size: "N/A"
+      title: "Schedule of Charges",
+      subtitle: "\u00A0",
+      btnClass: "view-doc-btn",
+      link: "/schedule-of-charges"
     },
     {
       id: 4,
-      title: "Interest Rate Policy & Lending Guidelines",
-      date: "November 20, 2024",
-      type: "Policy",
-      size: "1.5 MB"
+      title: "Notice under SARFAESI Act-2002",
+      subtitle: "Coming Soon",
+      btnClass: "view-doc-btn"
     }
   ];
 
@@ -708,52 +708,86 @@ function About() {
             </p>
           </div>
 
-          <div className="notice-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
+          <div className="simple-notice-grid" style={{ 
+            display: 'grid', 
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', 
+            gap: '20px',
+            maxWidth: '1200px',
+            margin: '0 auto',
+            padding: '20px'
+          }}>
             {notices.map((notice) => (
-              <div key={notice.id} className="notice-card" style={{ 
-                backgroundColor: 'var(--surface-color)', 
-                borderRadius: '16px', 
-                padding: '30px', 
-                boxShadow: '0 10px 30px -10px rgba(0,0,0,0.05)', 
-                border: '1px solid var(--border-color)',
+              <div key={notice.id} style={{ 
+                backgroundColor: '#ffffff', 
+                borderRadius: '8px', 
+                padding: '30px 20px', 
+                boxShadow: '0 4px 15px rgba(0,0,0,0.06)', 
+                border: '1px solid #f1f1f1',
                 display: 'flex',
                 flexDirection: 'column',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease'
-              }} onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = '0 20px 40px -15px rgba(0,0,0,0.1)'; }}
-                 onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 30px -10px rgba(0,0,0,0.05)'; }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '20px', flex: 1 }}>
-                  <div className="notice-icon-wrapper" style={{ 
-                    padding: '12px', 
-                    background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%)', 
-                    borderRadius: '12px',
-                    color: 'var(--lx-royal)'
-                  }}>
-                    <FileText size={28} />
-                  </div>
-                  <div className="notice-content" style={{ flex: 1 }}>
-                    <div className="notice-meta" style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap' }}>
-                      <span className="notice-date" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: '500' }}>{notice.date}</span>
-                      <span style={{ color: 'var(--border-color)' }}>•</span>
-                      <span className="notice-type" style={{ fontSize: '0.8rem', backgroundColor: 'rgba(245, 158, 11, 0.1)', color: 'var(--lx-gold)', padding: '2px 8px', borderRadius: '4px', fontWeight: '600' }}>{notice.type}</span>
-                    </div>
-                    <h3 className="notice-title" style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--text-main)', marginBottom: '15px', lineHeight: '1.4' }}>{notice.title}</h3>
-                  </div>
-                </div>
-                <div className="notice-action" style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px dashed var(--border-color)', display: 'flex', justifyContent: 'flex-end' }}>
-                  <button className="notice-download-btn" style={{ 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    gap: '8px', 
-                    background: 'none', 
-                    border: 'none', 
-                    color: 'var(--lx-teal)', 
-                    fontWeight: '600', 
-                    cursor: 'pointer',
-                    fontSize: '0.95rem'
-                  }} aria-label={notice.size === 'N/A' ? 'Coming Soon' : 'Download Document'} disabled={notice.size === 'N/A'}>
-                    {notice.size !== 'N/A' && <Download size={18} />}
-                    <span>{notice.size === 'N/A' ? 'Coming Soon' : `Download (${notice.size})`}</span>
-                  </button>
+                alignItems: 'center',
+                textAlign: 'center',
+                height: '100%'
+              }}>
+                <h3 style={{ 
+                  fontSize: '1.1rem', 
+                  fontWeight: '700', 
+                  color: '#000000', 
+                  marginBottom: '25px', 
+                  minHeight: '45px'
+                }}>
+                  {notice.title}
+                </h3>
+                <p style={{ 
+                  fontSize: '0.95rem', 
+                  color: '#4b5563', 
+                  marginBottom: '30px',
+                  fontWeight: '500',
+                  minHeight: '20px'
+                }}>
+                  {notice.subtitle}
+                </p>
+                <div style={{ marginTop: 'auto', width: '100%' }}>
+                  {notice.link ? (
+                    <Link 
+                      to={notice.link}
+                      style={{ 
+                        backgroundColor: '#f59e0b', 
+                        color: 'white', 
+                        border: 'none', 
+                        borderRadius: '4px', 
+                        padding: '10px 24px', 
+                        fontSize: '0.95rem', 
+                        fontWeight: '600', 
+                        cursor: 'pointer',
+                        width: 'auto',
+                        minWidth: '160px',
+                        boxShadow: '0 2px 4px rgba(245, 158, 11, 0.3)',
+                        textDecoration: 'none',
+                        display: 'inline-block'
+                      }}>
+                      View Document
+                    </Link>
+                  ) : (
+                    <button 
+                      onClick={() => alert(`${notice.title} document is coming soon!`)}
+                      style={{ 
+                        backgroundColor: '#f59e0b', 
+                        color: 'white', 
+                        border: 'none', 
+                        borderRadius: '4px', 
+                        padding: '10px 24px', 
+                        fontSize: '0.95rem', 
+                        fontWeight: '600', 
+                        cursor: 'pointer',
+                        width: 'auto',
+                        minWidth: '160px',
+                        boxShadow: '0 2px 4px rgba(245, 158, 11, 0.3)',
+                        opacity: 1
+                      }}>
+                      View Document
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
