@@ -1,0 +1,89 @@
+.public-notice-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  padding: 20px;
+}
+
+.public-notice-modal {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 4px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.public-notice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+}
+
+.public-notice-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.public-notice-close {
+  background-color: #f97316; /* Orange color matching Sabrimala's theme */
+  color: white;
+  border: none;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  border-radius: 2px;
+  padding: 0;
+}
+
+.public-notice-close:hover {
+  background-color: #ea580c;
+}
+
+.public-notice-content {
+  padding: 25px;
+  color: #4b5563;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.public-notice-content p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.public-notice-content ul {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding-left: 2rem;
+}
+
+.public-notice-content li {
+  margin-bottom: 0.5rem;
+}
+
+.public-notice-footer {
+  text-align: center;
+  margin-top: 1rem;
+  color: #1f2937;
+}

@@ -703,7 +703,7 @@ p { color: var(--text-muted); margin-bottom: 1rem; }
 }
 
 .footer-links a {
-  color: #94A3B8;
+  color: white;
   transition: var(--transition);
 }
 
@@ -716,7 +716,7 @@ p { color: var(--text-muted); margin-bottom: 1rem; }
   text-align: center;
   padding-top: 20px;
   border-top: 1px solid rgba(255,255,255,0.1);
-  color: #94A3B8;
+  color: white;
   font-size: 0.9rem;
 }
 
@@ -941,174 +941,388 @@ p { color: var(--text-muted); margin-bottom: 1rem; }
    LUXURY FINTECH LEADERSHIP SECTION
    ========================================= */
 
-.luxury-leadership-section {
-  position: relative;
-  background: var(--surface-color);
-  padding: 100px 0;
-  overflow: hidden;
-  color: var(--text-main);
-  border-top: 1px solid var(--border-color);
+/* =========================================
+   LUXURY FINTECH LEADERSHIP SECTION (LIGHT THEME)
+   ========================================= */
+
+:root {
+  --lx-navy: #0B1F4D;
+  --lx-navy-dark: #071533;
+  --lx-royal: #2563EB;
+  --lx-teal: #14B8A6;
+  --lx-gold: #F59E0B;
+  --lx-glass-bg: rgba(255, 255, 255, 0.65);
+  --lx-glass-border: rgba(11, 31, 77, 0.06);
 }
 
+.luxury-leadership-section {
+  position: relative;
+  background: #FFFFFF;
+  padding: 120px 0 140px;
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: 'Poppins', var(--font-family);
+}
+
+/* Abstract fintech pattern background overlay */
 .luxury-leadership-section::before {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: 
-    radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.03) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(20, 184, 166, 0.03) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.03) 0%, transparent 60%);
+  background-image: 
+    radial-gradient(rgba(11, 31, 77, 0.02) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(37, 99, 235, 0.02) 2px, transparent 2px);
+  background-size: 40px 40px, 60px 60px;
+  background-position: 0 0, 20px 20px;
   z-index: 1;
+  pointer-events: none;
 }
 
-.luxury-stats-banner {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 30px;
-  margin-bottom: 80px;
-  position: relative;
+/* Luxury Glow Orbs - adjusted for light background */
+.luxury-glow-orb {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+  z-index: 1;
+  pointer-events: none;
+}
+.orb-1 {
+  top: -10%;
+  left: -5%;
+  background: var(--lx-royal);
+  animation: floatOrb 15s infinite ease-in-out alternate;
+}
+.orb-2 {
+  bottom: 5%;
+  right: -5%;
+  background: var(--lx-teal);
+  animation: floatOrb 20s infinite ease-in-out alternate-reverse;
+}
+.orb-3 {
+  top: 40%;
+  left: 45%;
+  background: var(--lx-gold);
+  opacity: 0.06;
+  animation: floatOrb 18s infinite ease-in-out alternate;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -50px) scale(1.1); }
+  100% { transform: translate(-20px, 30px) scale(0.9); }
+}
+
+/* Floating Geometric Shapes */
+.luxury-shape {
+  position: absolute;
   z-index: 2;
+  opacity: 0.35;
+  pointer-events: none;
+  animation: floatShape 8s infinite ease-in-out;
+}
+.shape-circle {
+  width: 30px;
+  height: 30px;
+  border: 2px dashed rgba(20, 184, 166, 0.4);
+  border-radius: 50%;
+}
+.shape-square {
+  width: 25px;
+  height: 25px;
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  transform: rotate(45deg);
+}
+.shape-triangle {
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-bottom: 26px solid rgba(37, 99, 235, 0.25);
+}
+
+@keyframes floatShape {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+  50% { transform: translateY(-20px) rotate(180deg); opacity: 0.5; }
+  100% { transform: translateY(0) rotate(360deg); opacity: 0.2; }
+}
+
+/* Particle system containers - adjusted for light background */
+.luxury-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--lx-royal);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.15;
+  animation: driftParticles 12s infinite linear;
+}
+
+@keyframes driftParticles {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.3; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-100px) translateX(50px); opacity: 0; }
+}
+
+/* Section Typography & Headers */
+.luxury-section-title {
+  font-family: 'Montserrat', var(--font-family);
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--lx-navy) 30%, var(--lx-royal) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 15px;
+}
+
+.luxury-section-subtitle {
+  color: var(--lx-teal);
+  font-family: 'Montserrat', var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.luxury-section-desc {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Stats Banner with Glassmorphism */
+.luxury-stats-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  margin: 60px 0 80px;
+  position: relative;
+  z-index: 3;
 }
 
 .luxury-stat-item {
-  background: var(--surface-color);
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 20px 30px;
+  background: var(--lx-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--lx-glass-border);
+  border-radius: 20px;
+  padding: 30px 25px;
   text-align: center;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  flex: 1;
-  min-width: 200px;
+  box-shadow: 0 10px 30px rgba(11, 31, 77, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  overflow: hidden;
+  position: relative;
+}
+
+.luxury-stat-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), transparent);
+  pointer-events: none;
 }
 
 .luxury-stat-item:hover {
   transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(249, 115, 22, 0.3);
+  border-color: rgba(20, 184, 166, 0.3);
+  box-shadow: 0 20px 40px rgba(11, 31, 77, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .luxury-stat-value {
-  font-size: 2.2rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--primary-blue), #F97316);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 5px;
   font-family: 'Montserrat', var(--font-family);
+  font-size: 2.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--lx-navy), var(--lx-royal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+  letter-spacing: -1px;
 }
 
 .luxury-stat-label {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
 }
 
+/* Executive Cards Layout */
 .luxury-team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 40px;
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
+/* Executive Card Light Neumorphic Glass Design */
 .luxury-executive-card {
   position: relative;
-  background: var(--surface-color);
-  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid transparent;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), 
+    linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(20, 184, 166, 0.15), rgba(245, 158, 11, 0.08));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  
   border-radius: 24px;
-  padding: 40px 30px 30px;
+  padding: 50px 30px 40px;
   text-align: center;
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  box-shadow: 0 15px 35px rgba(11, 31, 77, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.8);
   overflow: hidden;
   z-index: 1;
-  box-shadow: var(--shadow-md);
 }
 
-.luxury-executive-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  padding: 2px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(249, 115, 22, 0.1));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  z-index: -1;
-  transition: background 0.5s ease;
-}
-
+/* Hover effects */
 .luxury-executive-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1), 0 0 20px rgba(37, 99, 235, 0.05);
+  box-shadow: 
+    0 30px 60px rgba(11, 31, 77, 0.1), 
+    0 0 30px rgba(20, 184, 166, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+    linear-gradient(135deg, var(--lx-royal), var(--lx-teal), var(--lx-gold));
 }
 
-.luxury-executive-card:hover::before {
-  background: linear-gradient(135deg, var(--primary-blue), #14B8A6, #F97316);
-  animation: borderGlow 3s linear infinite;
+/* Light beam effect on hover */
+.luxury-executive-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+  transform: skewX(-25deg);
+  transition: 0.75s;
+  pointer-events: none;
+  z-index: 1;
+}
+.luxury-executive-card:hover::after {
+  left: 150%;
 }
 
-@keyframes borderGlow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
+/* Floating Portrait Wrapper & Rings */
 .luxury-profile-wrapper {
   position: relative;
-  width: 140px;
-  height: 140px;
-  margin: 0 auto 25px;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 30px;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.luxury-executive-card:hover .luxury-profile-wrapper {
+  transform: scale(1.05);
 }
 
-.luxury-profile-ring {
+/* Glowing Rotating Outer SVG Progress Ring */
+.luxury-profile-ring-svg {
   position: absolute;
-  top: -6px; left: -6px; right: -6px; bottom: -6px;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0%, transparent 40%, var(--primary-blue) 50%, #14B8A6 80%, #F97316 100%);
-  animation: rotateRing 4s linear infinite;
-  opacity: 0;
-  transition: opacity 0.5s ease;
+  top: -10px;
+  left: -10px;
+  width: 170px;
+  height: 170px;
+  transform: rotate(-90deg);
+  pointer-events: none;
 }
 
-.luxury-executive-card:hover .luxury-profile-ring {
-  opacity: 1;
+.luxury-profile-ring-bg {
+  fill: none;
+  stroke: rgba(11, 31, 77, 0.04);
+  stroke-width: 3px;
+}
+
+.luxury-profile-ring-active {
+  fill: none;
+  stroke: url(#ringGradient);
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 471.2; /* 2 * PI * r (where r = 75px) */
+  stroke-dashoffset: 200; 
+  filter: drop-shadow(0 0 4px rgba(20, 184, 166, 0.4));
+  animation: rotateRing 15s infinite linear;
+  transform-origin: 50% 50%;
 }
 
 @keyframes rotateRing {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
+/* Portrait Image */
 .luxury-profile-img {
   width: 100%;
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 4px solid var(--surface-color);
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 24px rgba(11, 31, 77, 0.08);
   position: relative;
-  z-index: 2;
-  box-shadow: var(--shadow-md);
+  transition: border-color 0.4s ease;
 }
 
+.luxury-executive-card:hover .luxury-profile-img {
+  border-color: rgba(20, 184, 166, 0.3);
+}
+
+/* Floating Achievement Icon Badge */
+.luxury-achievement-badge {
+  position: absolute;
+  bottom: 0;
+  right: 5px;
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--lx-gold), #ea580c);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  z-index: 3;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.luxury-executive-card:hover .luxury-achievement-badge {
+  transform: scale(1.15) rotate(15deg);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+}
+
+/* Card Contents */
 .luxury-executive-name {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 5px;
   font-family: 'Montserrat', var(--font-family);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--lx-navy);
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.luxury-executive-card:hover .luxury-executive-name {
+  color: var(--lx-royal);
 }
 
 .luxury-executive-role {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #F97316;
+  font-family: 'Poppins', var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--lx-gold);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   margin-bottom: 20px;
 }
 
@@ -1118,69 +1332,380 @@ p { color: var(--text-muted); margin-bottom: 1rem; }
   line-height: 1.6;
   margin-bottom: 25px;
   font-style: italic;
+  font-weight: 400;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+/* Expertise Badge Pills */
 .luxury-expertise-badges {
   display: flex;
   justify-content: center;
-  gap: 10px;
-  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 30px;
 }
 
 .luxury-badge {
   background: rgba(37, 99, 235, 0.05);
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(37, 99, 235, 0.15);
   color: var(--primary-blue);
-  padding: 4px 12px;
-  border-radius: 20px;
+  padding: 5px 14px;
+  border-radius: 30px;
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
   letter-spacing: 0.5px;
+  transition: all 0.3s ease;
 }
 
+.luxury-executive-card:hover .luxury-badge {
+  background: rgba(20, 184, 166, 0.08);
+  border-color: rgba(20, 184, 166, 0.25);
+  color: #0f766e;
+  transform: translateY(-2px);
+}
+
+/* Card footer with LinkedIn and Wave */
 .luxury-card-footer {
   position: relative;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-color);
+  padding-top: 25px;
+  border-top: 1px solid rgba(11, 31, 77, 0.06);
+  z-index: 2;
 }
 
 .luxury-social-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: rgba(37, 99, 235, 0.05);
-  color: var(--primary-blue);
+  background: rgba(11, 31, 77, 0.03);
+  border: 1px solid rgba(11, 31, 77, 0.06);
+  color: var(--lx-royal);
   transition: all 0.3s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .luxury-social-btn:hover {
-  background: var(--primary-blue);
+  background: linear-gradient(135deg, var(--lx-royal), var(--lx-teal));
   color: #FFFFFF;
-  transform: scale(1.1);
+  border-color: transparent;
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
 }
 
-.wave-bottom {
+/* Curved Bottom Card Wave SVG */
+.luxury-card-wave {
   position: absolute;
   bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.1;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+.luxury-executive-card:hover .luxury-card-wave {
+  opacity: 0.25;
+  transform: scaleY(1.2);
+}
+
+.luxury-card-wave path {
+  fill: url(#cardWaveGradient);
+}
+
+/* Section Bottom Dividers and Waves */
+.wave-bottom {
+  position: absolute;
+  bottom: -1px;
   left: 0;
   width: 100%;
   overflow: hidden;
   line-height: 0;
   transform: rotate(180deg);
-  z-index: 1;
+  z-index: 2;
 }
 
 .wave-bottom svg {
   position: relative;
   display: block;
   width: calc(100% + 1.3px);
-  height: 50px;
+  height: 60px;
 }
 
 .wave-bottom .shape-fill {
   fill: var(--bg-color);
+  transition: fill 0.3s ease;
+}
+
+/* Responsive adjustment for stats & cards */
+@media (max-width: 768px) {
+  .luxury-leadership-section {
+    padding: 80px 0 100px;
+  }
+  .luxury-section-title {
+    font-size: 2.25rem;
+  }
+  .luxury-stats-banner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 40px 0 50px;
+  }
+  .luxury-stat-item {
+    padding: 20px 15px;
+  }
+  .luxury-stat-value {
+    font-size: 2rem;
+  }
+  .luxury-team-grid {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .luxury-stats-banner {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================
+   MEDIA & EVENTS SECTION
+   ========================================= */
+
+.media-events-section {
+  position: relative;
+  background-color: var(--bg-color); /* Seamlessly continues from the wave bottom of the leadership team */
+  padding: 100px 0 120px;
+  overflow: hidden;
+}
+
+.media-events-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(rgba(11, 31, 77, 0.015) 1.5px, transparent 1.5px);
+  background-size: 30px 30px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.media-events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+  position: relative;
+  z-index: 2;
+}
+
+.media-event-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(11, 31, 77, 0.04);
+  background-color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid rgba(11, 31, 77, 0.05);
+}
+
+.media-event-card.featured {
+  grid-column: span 2;
+}
+
+.media-event-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(11, 31, 77, 0.09);
+  border-color: rgba(20, 184, 166, 0.25);
+}
+
+.media-event-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+}
+
+.media-event-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.media-event-card:hover .media-event-img {
+  transform: scale(1.05);
+}
+
+.media-event-info-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 50px 25px 25px;
+  background: linear-gradient(to top, rgba(7, 21, 51, 0.95) 0%, rgba(7, 21, 51, 0.6) 60%, transparent 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.media-event-date {
+  font-family: 'Poppins', var(--font-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--lx-gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.media-event-title {
+  font-family: 'Montserrat', var(--font-family);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  line-height: 1.3;
+  color: #FFFFFF;
+}
+
+.media-event-desc {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.media-event-card:hover .media-event-desc {
+  opacity: 1;
+  max-height: 80px;
+  margin-top: 5px;
+}
+
+/* Lightbox Modal */
+.media-lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(7, 21, 51, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  animation: fadeIn 0.3s ease;
+}
+
+.media-lightbox-content {
+  background-color: #FFFFFF;
+  border-radius: 24px;
+  overflow: hidden;
+  width: 90%;
+  max-width: 800px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  position: relative;
+  animation: scaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.media-lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(7, 21, 51, 0.6);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.media-lightbox-close:hover {
+  background: var(--lx-royal);
+  transform: rotate(90deg);
+}
+
+.media-lightbox-img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+.media-lightbox-caption {
+  padding: 25px 30px;
+  background: #FFFFFF;
+  color: var(--text-main);
+  text-align: left;
+}
+
+.media-lightbox-caption h3 {
+  font-family: 'Montserrat', var(--font-family);
+  font-size: 1.35rem;
+  color: var(--lx-navy);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.media-lightbox-caption p {
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive adjustment for media events */
+@media (max-width: 992px) {
+  .media-events-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .media-event-card.featured {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .media-events-section {
+    padding: 80px 0;
+  }
+  .media-events-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .media-event-card.featured {
+    grid-column: span 1;
+  }
+  .media-event-img-wrapper {
+    height: 260px;
+  }
 }

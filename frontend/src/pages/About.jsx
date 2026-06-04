@@ -1,7 +1,123 @@
-import React from 'react';
-import { Target, Compass, Award, ShieldCheck, Star } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Target, Compass, Award, ShieldCheck, Star, Crown, Briefcase, TrendingUp, Sparkles, Linkedin, FileText, Download } from 'lucide-react';
+
+function CountUp({ end, duration = 2000, prefix = '', suffix = '' }) {
+  const [count, setCount] = useState(0);
+  const elementRef = useRef(null);
+  const [hasStarted, setHasStarted] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setHasStarted(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
+    
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!hasStarted) return;
+    
+    let startTimestamp = null;
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      setCount(Math.floor(progress * end));
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+    window.requestAnimationFrame(step);
+  }, [end, duration, hasStarted]);
+
+  return <span ref={elementRef}>{prefix}{count}{suffix}</span>;
+}
 
 function About() {
+  const [selectedEvent, setSelectedEvent] = useState(null);
+
+  const events = [
+    {
+      id: 1,
+      src: '/images/event1.jpg',
+      title: 'OSAFI Premier League 2025 Champions',
+      date: 'February 2025',
+      description: 'Sabrimala Fintech team clinches the championship trophy at the annual OSAFI cricket tournament, celebrating team spirit, dedication, and sportsmanship.',
+      featured: true
+    },
+    {
+      id: 3,
+      src: '/images/event3.jpg',
+      title: 'Award Ceremony Presentation',
+      date: 'February 2025',
+      description: 'The management and player squad receiving the winner\'s trophy from the OSAFI dignitaries at the closing ceremony celebrations.',
+      featured: false
+    },
+    {
+      id: 4,
+      src: '/images/event4.jpg',
+      title: 'Championship Handover',
+      date: 'February 2025',
+      description: 'Honoring our high-performing team members and sharing the joy of victory with the entire financial inclusion community.',
+      featured: false
+    },
+    {
+      id: 5,
+      src: '/images/event5.jpg',
+      title: 'Our Winning Team',
+      date: 'February 2025',
+      description: 'A proud moment for Sabrimala Fintech as the entire squad poses with the championship trophy on the pitch after a stellar tournament campaign.',
+      featured: false
+    },
+    {
+      id: 2,
+      src: '/images/event2.jpg',
+      title: 'Victory Celebration',
+      date: 'February 2025',
+      description: 'Our team captain displaying the championship trophy, representing the leadership\'s dedication to high performance, teamwork, and execution excellence.',
+      featured: false
+    }
+  ];
+
+  const notices = [
+    {
+      id: 1,
+      title: "Annual General Meeting Notice 2024-25",
+      date: "March 15, 2025",
+      type: "Notice",
+      size: "2.4 MB"
+    },
+    {
+      id: 2,
+      title: "Corporate Governance Report Q3",
+      date: "January 10, 2025",
+      type: "Publication",
+      size: "1.8 MB"
+    },
+    {
+      id: 3,
+      title: "Fair Practice Code",
+      date: "Coming Soon",
+      type: "Policy",
+      size: "N/A"
+    },
+    {
+      id: 4,
+      title: "Interest Rate Policy & Lending Guidelines",
+      date: "November 20, 2024",
+      type: "Policy",
+      size: "1.5 MB"
+    }
+  ];
+
   return (
     <div>
       {/* Page Header */}
@@ -339,44 +455,71 @@ function About() {
 
       {/* Luxury Leadership Team Section */}
       <section className="luxury-leadership-section">
+        {/* SVG definitions for linear gradients used by cards */}
+        <svg style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }} aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#2563EB" />
+              <stop offset="50%" stopColor="#14B8A6" />
+              <stop offset="100%" stopColor="#F59E0B" />
+            </linearGradient>
+            <linearGradient id="cardWaveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(37, 99, 235, 0.12)" />
+              <stop offset="100%" stopColor="rgba(20, 184, 166, 0.12)" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        {/* Background Glow Orbs */}
+        <div className="luxury-glow-orb orb-1"></div>
+        <div className="luxury-glow-orb orb-2"></div>
+        <div className="luxury-glow-orb orb-3"></div>
+
+        {/* Floating Geometric Shapes */}
+        <div className="luxury-shape shape-circle" style={{ top: '15%', left: '8%', animationDelay: '0s' }}></div>
+        <div className="luxury-shape shape-square" style={{ top: '65%', left: '4%', animationDelay: '2s' }}></div>
+        <div className="luxury-shape shape-triangle" style={{ top: '25%', right: '10%', animationDelay: '4s' }}></div>
+        <div className="luxury-shape shape-circle" style={{ bottom: '15%', right: '12%', animationDelay: '1s' }}></div>
+
+        {/* Floating Background Particles */}
+        <div className="luxury-particle" style={{ left: '12%', animationDelay: '0s', animationDuration: '9s' }}></div>
+        <div className="luxury-particle" style={{ left: '28%', animationDelay: '3s', animationDuration: '13s' }}></div>
+        <div className="luxury-particle" style={{ left: '45%', animationDelay: '1.5s', animationDuration: '11s' }}></div>
+        <div className="luxury-particle" style={{ left: '68%', animationDelay: '4.5s', animationDuration: '15s' }}></div>
+        <div className="luxury-particle" style={{ left: '82%', animationDelay: '2.5s', animationDuration: '10s' }}></div>
+
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '60px', position: 'relative', zIndex: 2 }}>
-            <h2 style={{ color: 'var(--text-main)', fontSize: '3rem', fontWeight: '800', marginBottom: '20px', letterSpacing: '-0.5px' }}>Leadership Team</h2>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px' }}>
-              <div style={{ height: '3px', width: '80px', background: 'linear-gradient(90deg, transparent, #F97316)' }}></div>
-              <Star style={{ color: '#F97316', fill: '#F97316' }} size={24} />
-              <div style={{ height: '3px', width: '80px', background: 'linear-gradient(270deg, transparent, #F97316)' }}></div>
+            <span className="luxury-section-subtitle">Visionary Minds</span>
+            <h2 className="luxury-section-title">Leadership Team</h2>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', marginBottom: '20px' }}>
+              <div style={{ height: '3px', width: '80px', background: 'linear-gradient(90deg, transparent, var(--lx-teal))' }}></div>
+              <Star style={{ color: 'var(--lx-gold)', fill: 'var(--lx-gold)' }} size={24} />
+              <div style={{ height: '3px', width: '80px', background: 'linear-gradient(270deg, transparent, var(--lx-teal))' }}></div>
             </div>
-            <p style={{ marginTop: '20px', color: 'var(--text-muted)', fontSize: '1.2rem', maxWidth: '700px', margin: '20px auto 0', lineHeight: 1.6 }}>
-              Meet the visionary minds driving Sabrimala Fintech towards a future of inclusive growth and unparalleled financial innovation.
+            <p className="luxury-section-desc" style={{ maxWidth: '700px', margin: '0 auto', fontSize: '1.15rem' }}>
+              Meet the corporate visionaries driving Sabrimala Fintech towards a future of inclusive growth, empowerment, and financial innovation.
             </p>
-          </div>
-
-          <div className="luxury-stats-banner">
-            <div className="luxury-stat-item">
-              <div className="luxury-stat-value">20+</div>
-              <div className="luxury-stat-label">Years Experience</div>
-            </div>
-            <div className="luxury-stat-item">
-              <div className="luxury-stat-value">1M+</div>
-              <div className="luxury-stat-label">Customers Served</div>
-            </div>
-            <div className="luxury-stat-item">
-              <div className="luxury-stat-value">500+</div>
-              <div className="luxury-stat-label">Rural Communities Impacted</div>
-            </div>
-            <div className="luxury-stat-item">
-              <div className="luxury-stat-value">₹1000 Cr+</div>
-              <div className="luxury-stat-label">Financial Assistance</div>
-            </div>
           </div>
 
           <div className="luxury-team-grid">
             {/* Team Member 1 */}
             <div className="luxury-executive-card">
               <div className="luxury-profile-wrapper">
-                <div className="luxury-profile-ring"></div>
+                <svg className="luxury-profile-ring-svg" viewBox="0 0 170 170">
+                  <circle className="luxury-profile-ring-bg" cx="85" cy="85" r="75" />
+                  <circle 
+                    className="luxury-profile-ring-active" 
+                    cx="85" 
+                    cy="85" 
+                    r="75" 
+                    strokeDashoffset="98" /* 80% progress */
+                  />
+                </svg>
                 <img src="/images/ashish_dash.png" alt="Mr. Ashish Kumar Dash" className="luxury-profile-img" />
+                <div className="luxury-achievement-badge" title="Founder Director">
+                  <Crown size={18} />
+                </div>
               </div>
               <h3 className="luxury-executive-name">Mr. Ashish Kumar Dash</h3>
               <div className="luxury-executive-role">Director</div>
@@ -384,52 +527,124 @@ function About() {
               <div className="luxury-expertise-badges">
                 <span className="luxury-badge">Strategy</span>
                 <span className="luxury-badge">Growth</span>
+                <span className="luxury-badge">Banking</span>
               </div>
+              <div className="luxury-card-footer">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="luxury-social-btn" aria-label="LinkedIn Profile">
+                  <Linkedin size={20} />
+                </a>
+              </div>
+              <svg className="luxury-card-wave" viewBox="0 0 100 40" preserveAspectRatio="none">
+                <path d="M0,20 C30,40 70,0 100,20 L100,40 L0,40 Z" />
+              </svg>
             </div>
 
             {/* Team Member 2 */}
             <div className="luxury-executive-card">
               <div className="luxury-profile-wrapper">
-                <div className="luxury-profile-ring"></div>
+                <svg className="luxury-profile-ring-svg" viewBox="0 0 170 170">
+                  <circle className="luxury-profile-ring-bg" cx="85" cy="85" r="75" />
+                  <circle 
+                    className="luxury-profile-ring-active" 
+                    cx="85" 
+                    cy="85" 
+                    r="75" 
+                    strokeDashoffset="73.5" /* 85% progress */
+                  />
+                </svg>
                 <img src="/images/ashutosh_mishra.png" alt="Mr. Ashutosh Mishra" className="luxury-profile-img" />
+                <div className="luxury-achievement-badge" title="Operations Excellence">
+                  <TrendingUp size={18} />
+                </div>
               </div>
               <h3 className="luxury-executive-name">Mr. Ashutosh Mishra</h3>
               <div className="luxury-executive-role">Director</div>
               <p className="luxury-executive-statement">"Fostering financial resilience via robust risk management and execution excellence."</p>
               <div className="luxury-expertise-badges">
+                <span className="luxury-badge">Audit</span>
                 <span className="luxury-badge">Risk</span>
-                <span className="luxury-badge">Finance</span>
+                <span className="luxury-badge">Operations</span>
               </div>
+              <div className="luxury-card-footer">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="luxury-social-btn" aria-label="LinkedIn Profile">
+                  <Linkedin size={20} />
+                </a>
+              </div>
+              <svg className="luxury-card-wave" viewBox="0 0 100 40" preserveAspectRatio="none">
+                <path d="M0,20 C30,40 70,0 100,20 L100,40 L0,40 Z" />
+              </svg>
             </div>
 
             {/* Team Member 3 */}
             <div className="luxury-executive-card">
               <div className="luxury-profile-wrapper">
-                <div className="luxury-profile-ring"></div>
+                <svg className="luxury-profile-ring-svg" viewBox="0 0 170 170">
+                  <circle className="luxury-profile-ring-bg" cx="85" cy="85" r="75" />
+                  <circle 
+                    className="luxury-profile-ring-active" 
+                    cx="85" 
+                    cy="85" 
+                    r="75" 
+                    strokeDashoffset="24.5" /* 95% progress */
+                  />
+                </svg>
                 <img src="/images/ajit_sabat.png" alt="Dr. Ajit Kumar Sabat" className="luxury-profile-img" />
+                <div className="luxury-achievement-badge" title="Industry Veteran">
+                  <Sparkles size={18} />
+                </div>
               </div>
               <h3 className="luxury-executive-name">Dr. Ajit Kumar Sabat</h3>
               <div className="luxury-executive-role">Director</div>
               <p className="luxury-executive-statement">"Driving systemic transformation and scale through innovative financial inclusion models."</p>
               <div className="luxury-expertise-badges">
-                <span className="luxury-badge">Innovation</span>
                 <span className="luxury-badge">Operations</span>
+                <span className="luxury-badge">Scale</span>
+                <span className="luxury-badge">Microfinance</span>
               </div>
+              <div className="luxury-card-footer">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="luxury-social-btn" aria-label="LinkedIn Profile">
+                  <Linkedin size={20} />
+                </a>
+              </div>
+              <svg className="luxury-card-wave" viewBox="0 0 100 40" preserveAspectRatio="none">
+                <path d="M0,20 C30,40 70,0 100,20 L100,40 L0,40 Z" />
+              </svg>
             </div>
 
             {/* Team Member 4 */}
             <div className="luxury-executive-card">
               <div className="luxury-profile-wrapper">
-                <div className="luxury-profile-ring"></div>
+                <svg className="luxury-profile-ring-svg" viewBox="0 0 170 170">
+                  <circle className="luxury-profile-ring-bg" cx="85" cy="85" r="75" />
+                  <circle 
+                    className="luxury-profile-ring-active" 
+                    cx="85" 
+                    cy="85" 
+                    r="75" 
+                    strokeDashoffset="49" /* 90% progress */
+                  />
+                </svg>
                 <img src="/images/rupak_dassarma.png" alt="Mr. Rupak Dassarma" className="luxury-profile-img" />
+                <div className="luxury-achievement-badge" title="Risk & Compliance Head">
+                  <ShieldCheck size={18} />
+                </div>
               </div>
               <h3 className="luxury-executive-name">Mr. Rupak Dassarma</h3>
               <div className="luxury-executive-role">Credit Head</div>
               <p className="luxury-executive-statement">"Ensuring sustainable portfolio health while maximizing accessible credit opportunities."</p>
               <div className="luxury-expertise-badges">
                 <span className="luxury-badge">Credit</span>
+                <span className="luxury-badge">Risk</span>
                 <span className="luxury-badge">Compliance</span>
               </div>
+              <div className="luxury-card-footer">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="luxury-social-btn" aria-label="LinkedIn Profile">
+                  <Linkedin size={20} />
+                </a>
+              </div>
+              <svg className="luxury-card-wave" viewBox="0 0 100 40" preserveAspectRatio="none">
+                <path d="M0,20 C30,40 70,0 100,20 L100,40 L0,40 Z" />
+              </svg>
             </div>
           </div>
         </div>
@@ -439,6 +654,127 @@ function About() {
           </svg>
         </div>
       </section>
+
+      {/* Media & Events Section */}
+      <section className="media-events-section" id="media-events">
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: '50px', position: 'relative', zIndex: 2 }}>
+            <span className="luxury-section-subtitle">Sabrimala in Action</span>
+            <h2 className="luxury-section-title">Media & Events</h2>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', marginBottom: '20px' }}>
+              <div style={{ height: '3px', width: '80px', background: 'linear-gradient(90deg, transparent, var(--lx-teal))' }}></div>
+              <Star style={{ color: 'var(--lx-gold)', fill: 'var(--lx-gold)' }} size={24} />
+              <div style={{ height: '3px', width: '80px', background: 'linear-gradient(270deg, transparent, var(--lx-teal))' }}></div>
+            </div>
+            <p className="luxury-section-desc" style={{ maxWidth: '700px', margin: '0 auto', fontSize: '1.15rem' }}>
+              Highlights of our corporate life, sports events, community drives, and achievements that strengthen our team synergy.
+            </p>
+          </div>
+
+          <div className="media-events-grid">
+            {events.map((event) => (
+              <div 
+                key={event.id} 
+                className={`media-event-card ${event.featured ? 'featured' : ''}`}
+                onClick={() => setSelectedEvent(event)}
+              >
+                <div className="media-event-img-wrapper">
+                  <img src={event.src} alt={event.title} className="media-event-img" />
+                </div>
+                <div className="media-event-info-overlay">
+                  <span className="media-event-date">{event.date}</span>
+                  <h3 className="media-event-title">{event.title}</h3>
+                  <p className="media-event-desc">{event.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Notice & Publications Section */}
+      <section className="notice-publications-section" id="notice-publications" style={{ backgroundColor: 'var(--bg-color)', padding: '80px 0' }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: '50px', position: 'relative', zIndex: 2 }}>
+            <span className="luxury-section-subtitle" style={{ color: 'var(--lx-teal)', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.9rem', display: 'block', marginBottom: '10px' }}>Stay Informed</span>
+            <h2 className="luxury-section-title" style={{ color: '#1e293b', fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '20px' }}>Notice & Publications</h2>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', marginBottom: '20px' }}>
+              <div style={{ height: '3px', width: '80px', background: 'linear-gradient(90deg, transparent, var(--lx-teal))' }}></div>
+              <Star style={{ color: 'var(--lx-gold)', fill: 'var(--lx-gold)' }} size={24} />
+              <div style={{ height: '3px', width: '80px', background: 'linear-gradient(270deg, transparent, var(--lx-teal))' }}></div>
+            </div>
+            <p className="luxury-section-desc" style={{ maxWidth: '700px', margin: '0 auto', fontSize: '1.15rem', color: 'var(--text-muted)' }}>
+              Access our latest corporate announcements, policy updates, and statutory publications.
+            </p>
+          </div>
+
+          <div className="notice-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
+            {notices.map((notice) => (
+              <div key={notice.id} className="notice-card" style={{ 
+                backgroundColor: 'var(--surface-color)', 
+                borderRadius: '16px', 
+                padding: '30px', 
+                boxShadow: '0 10px 30px -10px rgba(0,0,0,0.05)', 
+                border: '1px solid var(--border-color)',
+                display: 'flex',
+                flexDirection: 'column',
+                transition: 'transform 0.3s ease, box-shadow 0.3s ease'
+              }} onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.boxShadow = '0 20px 40px -15px rgba(0,0,0,0.1)'; }}
+                 onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 30px -10px rgba(0,0,0,0.05)'; }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '20px', flex: 1 }}>
+                  <div className="notice-icon-wrapper" style={{ 
+                    padding: '12px', 
+                    background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%)', 
+                    borderRadius: '12px',
+                    color: 'var(--lx-royal)'
+                  }}>
+                    <FileText size={28} />
+                  </div>
+                  <div className="notice-content" style={{ flex: 1 }}>
+                    <div className="notice-meta" style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap' }}>
+                      <span className="notice-date" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: '500' }}>{notice.date}</span>
+                      <span style={{ color: 'var(--border-color)' }}>•</span>
+                      <span className="notice-type" style={{ fontSize: '0.8rem', backgroundColor: 'rgba(245, 158, 11, 0.1)', color: 'var(--lx-gold)', padding: '2px 8px', borderRadius: '4px', fontWeight: '600' }}>{notice.type}</span>
+                    </div>
+                    <h3 className="notice-title" style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--text-main)', marginBottom: '15px', lineHeight: '1.4' }}>{notice.title}</h3>
+                  </div>
+                </div>
+                <div className="notice-action" style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px dashed var(--border-color)', display: 'flex', justifyContent: 'flex-end' }}>
+                  <button className="notice-download-btn" style={{ 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    gap: '8px', 
+                    background: 'none', 
+                    border: 'none', 
+                    color: 'var(--lx-teal)', 
+                    fontWeight: '600', 
+                    cursor: 'pointer',
+                    fontSize: '0.95rem'
+                  }} aria-label={notice.size === 'N/A' ? 'Coming Soon' : 'Download Document'} disabled={notice.size === 'N/A'}>
+                    {notice.size !== 'N/A' && <Download size={18} />}
+                    <span>{notice.size === 'N/A' ? 'Coming Soon' : `Download (${notice.size})`}</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Lightbox Modal */}
+      {selectedEvent && (
+        <div className="media-lightbox-overlay" onClick={() => setSelectedEvent(null)}>
+          <div className="media-lightbox-content" onClick={e => e.stopPropagation()}>
+            <button className="media-lightbox-close" onClick={() => setSelectedEvent(null)} aria-label="Close lightbox">&times;</button>
+            <img src={selectedEvent.src} alt={selectedEvent.title} className="media-lightbox-img" />
+            <div className="media-lightbox-caption">
+              <span className="media-event-date" style={{ display: 'block', marginBottom: '5px' }}>{selectedEvent.date}</span>
+              <h3>{selectedEvent.title}</h3>
+              <p>{selectedEvent.description}</p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

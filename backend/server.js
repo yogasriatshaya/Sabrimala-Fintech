@@ -299,6 +299,30 @@ const setupImages = () => {
     const dest = path.join(imagesDir, filename);
     downloadImage(url, dest);
   }
+
+  // Copy uploaded events images
+  const srcDir = "C:\\Users\\DELL\\.gemini\\antigravity-ide\\brain\\9f6accb9-2132-46b7-ae67-570de547cc8d";
+  const filesToCopy = [
+    { src: 'media__1780554768290.jpg', dest: 'event1.jpg' },
+    { src: 'media__1780554783421.jpg', dest: 'event2.jpg' },
+    { src: 'media__1780554796215.jpg', dest: 'event3.jpg' },
+    { src: 'media__1780554810535.jpg', dest: 'event4.jpg' },
+    { src: 'media__1780554824620.jpg', dest: 'event5.jpg' }
+  ];
+  filesToCopy.forEach(f => {
+    const srcPath = path.join(srcDir, f.src);
+    const destPath = path.join(imagesDir, f.dest);
+    if (fs.existsSync(srcPath)) {
+      try {
+        fs.copyFileSync(srcPath, destPath);
+        console.log(`Successfully copied ${f.src} to ${f.dest}`);
+      } catch (err) {
+        console.error(`Failed to copy ${f.src}:`, err.message);
+      }
+    } else {
+      console.log(`Source path does not exist: ${srcPath}`);
+    }
+  });
 };
 
 // Start Server

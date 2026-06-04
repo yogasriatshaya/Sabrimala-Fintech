@@ -12,6 +12,7 @@ import InvestorRelations from './pages/InvestorRelations';
 import Notices from './pages/Notices';
 import Careers from './pages/Careers';
 import Contact from './pages/Contact';
+import PublicNoticeModal from './components/PublicNoticeModal';
 
 // Stylized geometric orange logo
 const LogoIcon = () => (
@@ -66,6 +67,7 @@ function App() {
     <Router>
       <ScrollToTop />
       <div className="app-container">
+        <PublicNoticeModal />
         {/* Top Bar */}
 
 
@@ -145,13 +147,13 @@ function App() {
                     <div className="logo-text" style={{ color: 'white' }}>Sabrimala Fintech</div>
                   </div>
                 </div>
-                <p style={{ color: '#94A3B8', marginBottom: '20px', fontSize: '0.9rem' }}>
+                <p style={{ color: 'white', marginBottom: '20px', fontSize: '0.9rem' }}>
                   Empowering micro and small enterprises through inclusive financial solutions. A trusted RBI-licensed NBFC.
                 </p>
                 <div className="social-icons">
-                  <a href="#" style={{ color: 'white' }}><Facebook size={18} /></a>
-                  <a href="#" style={{ color: 'white' }}><Twitter size={18} /></a>
-                  <a href="#" style={{ color: 'white' }}><Linkedin size={18} /></a>
+                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style={{ color: 'white' }} aria-label="Facebook"><Facebook size={18} /></a>
+                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" style={{ color: 'white' }} aria-label="Twitter"><Twitter size={18} /></a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style={{ color: 'white' }} aria-label="LinkedIn"><Linkedin size={18} /></a>
                 </div>
               </div>
               
@@ -180,7 +182,7 @@ function App() {
               
               <div className="footer-col">
                 <h3>Contact Us</h3>
-                <ul className="footer-links" style={{ color: '#94A3B8', fontSize: '0.9rem' }}>
+                <ul className="footer-links" style={{ color: 'white', fontSize: '0.9rem' }}>
                   <li style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
                     <MapPin size={18} style={{ minWidth: '16px' }} />
                     <span>Corporate Office, Bhubaneswar, Odisha, India</span>

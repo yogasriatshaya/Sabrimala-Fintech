@@ -32,6 +32,30 @@ try {
   fs.copyFileSync(path.join(currentArtifactDir, 'media__1780479348471.png'), path.join(targetDir, 'ajit_sabat.png'));
   fs.copyFileSync(path.join(currentArtifactDir, 'media__1780479364929.png'), path.join(targetDir, 'rupak_dassarma.png'));
   
+  // Copy Event Images from the current conversation
+  const currentConversationDir = 'C:/Users/DELL/.gemini/antigravity-ide/brain/9f6accb9-2132-46b7-ae67-570de547cc8d';
+  const eventImages = [
+    { src: 'media__1780554768290.jpg', dest: 'event1.jpg' },
+    { src: 'media__1780554783421.jpg', dest: 'event2.jpg' },
+    { src: 'media__1780554796215.jpg', dest: 'event3.jpg' },
+    { src: 'media__1780554810535.jpg', dest: 'event4.jpg' },
+    { src: 'media__1780554824620.jpg', dest: 'event5.jpg' }
+  ];
+  eventImages.forEach(img => {
+    const srcPath = path.join(currentConversationDir, img.src);
+    const destPath = path.join(targetDir, img.dest);
+    if (fs.existsSync(srcPath)) {
+      try {
+        fs.copyFileSync(srcPath, destPath);
+        console.log(`Copied event image ${img.dest} successfully.`);
+      } catch (err) {
+        console.error(`Failed to copy event image ${img.dest}:`, err.message);
+      }
+    } else {
+      console.log(`Event image source not found: ${srcPath}`);
+    }
+  });
+  
   console.log('✅ Successfully pulled all images into public/images!');
 } catch (e) {
   console.log('⚠️ Could not copy images automatically. Error:', e.message);
