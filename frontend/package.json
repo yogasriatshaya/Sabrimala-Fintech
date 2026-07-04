@@ -11,6 +11,7 @@
     "copy-images": "node ../copy_new_images.js"
   },
   "dependencies": {
+    "framer-motion": "^12.42.2",
     "lucide-react": "^0.379.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

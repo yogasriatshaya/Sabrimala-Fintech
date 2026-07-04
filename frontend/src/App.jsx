@@ -15,6 +15,8 @@ import Contact from './pages/Contact';
 import FairPracticeCode from './pages/FairPracticeCode';
 import ScheduleOfCharges from './pages/ScheduleOfCharges';
 import PublicNoticeModal from './components/PublicNoticeModal';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
 
 // Stylized geometric orange logo
 const LogoIcon = () => (
@@ -30,12 +32,22 @@ const LogoIcon = () => (
   </svg>
 );
 
-// Scroll to top on route change
+// Scroll to top or handle anchor hash on route change
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   React.useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash) {
+      // Small timeout to allow the DOM to render before searching for element
+      setTimeout(() => {
+        const element = document.getElementById(hash.substring(1));
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
   return null;
 }
 
@@ -54,6 +66,10 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'light';
+  });
+  const [user, setUser] = useState(() => {
+    const storedUser = localStorage.getItem('user');
+    return storedUser ? JSON.parse(storedUser) : null;
   });
 
   useEffect(() => {
@@ -74,53 +90,59 @@ function App() {
 
 
         {/* Header Navigation */}
-        <header className="header">
-          <nav className="nav-container">
-            <Link to="/" className="logo" onClick={() => setMobileMenuOpen(false)}>
-              <LogoIcon />
-              <div className="logo-text-wrapper">
-                <div className="logo-text">Sabrimala Fintech</div>
-                <div className="logo-subtext-container">
-                  <div className="logo-subtext">Private Limited</div>
-                  <div className="logo-line"></div>
-                </div>
-              </div>
+        <header className="header" style={{ backgroundColor: 'var(--bg-color)', backdropFilter: 'none', borderBottom: '1px solid var(--border-color)', borderTop: 'none', boxShadow: 'none' }}>
+          <nav className="nav-container" style={{ height: '80px' }}>
+            <Link to="/" className="logo" onClick={() => setMobileMenuOpen(false)} style={{ gap: '12px' }}>
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="26" height="26" rx="6" stroke="var(--text-main)" strokeWidth="3" />
+                <path d="M 10 12 L 22 12 M 10 16 L 22 16 M 10 20 L 22 20" stroke="var(--text-main)" strokeWidth="2.5" />
+              </svg>
+              <div className="logo-text" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', borderBottom: '2px solid var(--text-main)' }}>Sabrimala Fintech</div>
             </Link>
             
             <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
             
-            <div className={`nav-links ${mobileMenuOpen ? 'active' : ''}`}>
-              <NavLink to="/" onClick={() => setMobileMenuOpen(false)}>Home</NavLink>
-              <NavLink to="/about" onClick={() => setMobileMenuOpen(false)}>About Us</NavLink>
-              <NavLink to="/products" onClick={() => setMobileMenuOpen(false)}>Products</NavLink>
-              <NavLink to="/investors" onClick={() => setMobileMenuOpen(false)}>Investor Relations</NavLink>
-              <NavLink to="/notices" onClick={() => setMobileMenuOpen(false)}>Notice & Publications</NavLink>
-              <NavLink to="/careers" onClick={() => setMobileMenuOpen(false)}>Career</NavLink>
-              <NavLink to="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</NavLink>
-              
-              {/* Theme Toggle Button */}
-              <button 
-                onClick={toggleTheme} 
-                className="theme-toggle-btn"
-                aria-label="Toggle Theme"
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  cursor: 'pointer',
-                  color: 'var(--text-main)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '5px',
-                  borderRadius: '50%',
-                  transition: 'background 0.2s, color 0.2s',
-                  marginLeft: '10px'
-                }}
-              >
-                {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-              </button>
+            <div className={`nav-links ${mobileMenuOpen ? 'active' : ''}`} style={{ gap: '30px' }}>
+              <NavLink to="/about" onClick={() => setMobileMenuOpen(false)}>About</NavLink>
+              <NavLink to="/products" onClick={() => setMobileMenuOpen(false)}>Loans</NavLink>
+              <NavLink to="/#how" onClick={() => setMobileMenuOpen(false)}>How it works</NavLink>
+              <NavLink to="/fair-practice-code" onClick={() => setMobileMenuOpen(false)}>Eligibility</NavLink>
+              <NavLink to="/contact" onClick={() => setMobileMenuOpen(false)}>FAQ</NavLink>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }} className="header-actions">
+              {user ? (
+                <Link to="/dashboard" style={{ 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: '8px', 
+                  textDecoration: 'none', 
+                  color: 'var(--text-main)', 
+                  fontWeight: '500',
+                  fontSize: '0.95rem'
+                }}>
+                  <div style={{ 
+                    width: '32px', 
+                    height: '32px', 
+                    borderRadius: '50%', 
+                    backgroundColor: 'var(--accent-gold)', 
+                    color: 'white', 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    justifyContent: 'center',
+                    fontWeight: 'bold',
+                    fontSize: '0.8rem'
+                  }}>
+                    {user.avatar || 'U'}
+                  </div>
+                  <span className="user-name-header">{user.name}</span>
+                </Link>
+              ) : (
+                <Link to="/login" className="btn btn-outline" style={{ padding: '10px 24px', fontSize: '0.95rem', borderRadius: '9999px', border: '1px solid #E5E7EB', color: '#111827' }}>Log in</Link>
+              )}
+              <Link to="/#calculator" className="btn btn-primary" style={{ padding: '10px 24px', fontSize: '0.95rem', borderRadius: '9999px', backgroundColor: '#111827', color: 'white', border: 'none' }}>Check my rate</Link>
             </div>
           </nav>
         </header>
@@ -131,6 +153,8 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/products" element={<Products />} />
+            <Route path="/login" element={<Login onLogin={(u) => setUser(u)} />} />
+            <Route path="/dashboard" element={<Dashboard user={user} onLogout={() => setUser(null)} />} />
             <Route path="/investors" element={<InvestorRelations />} />
             <Route path="/notices" element={<Notices />} />
             <Route path="/careers" element={<Careers />} />
