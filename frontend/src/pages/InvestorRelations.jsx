@@ -174,7 +174,7 @@ function InvestorRelations() {
         Investor
       </div>
       <div style={{ background: 'var(--bg-color)', padding: '40px 20px' }}>
-        <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1px', background: 'var(--border-color)', border: '1px solid var(--border-color)' }}>
+        <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'var(--grid-cols-3, repeat(3, 1fr))', gap: '1px', background: 'var(--border-color)', border: '1px solid var(--border-color)' }}>
           <div style={{ background: 'var(--surface-color)', color: 'white', padding: '12px 15px', fontWeight: 'bold', fontSize: '0.9rem' }}>Corporate Presentation</div>
           <div style={{ background: 'var(--surface-color)', color: 'white', padding: '12px 15px', fontWeight: 'bold', fontSize: '0.9rem' }}>Annual Report</div>
           <div style={{ background: 'var(--surface-color)', color: 'white', padding: '12px 15px', fontWeight: 'bold', fontSize: '0.9rem' }}>Annual Returns</div>
@@ -268,7 +268,7 @@ function InvestorRelations() {
       {/* Documents & Reports */}
       <section className="section section-light" style={{ padding: '60px 0', backgroundColor: 'var(--surface-color)' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', alignItems: 'stretch' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'var(--grid-cols-2, 1fr 1fr)', gap: '30px', alignItems: 'stretch' }}>
               
               {/* Shareholder Information */}
               <div style={{

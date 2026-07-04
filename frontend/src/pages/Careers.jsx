@@ -137,7 +137,7 @@ function Careers() {
 
               {activeJob && (
                 <form onSubmit={handleSubmit}>
-                  <div className="form-group" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                  <div className="form-group" style={{ display: 'grid', gridTemplateColumns: 'var(--grid-cols-2, 1fr 1fr)', gap: '20px' }}>
                     <div>
                       <label htmlFor="name">Full Name</label>
                       <input type="text" id="name" className="form-control" value={formData.name} onChange={handleChange} required />
@@ -147,7 +147,7 @@ function Careers() {
                       <input type="email" id="email" className="form-control" value={formData.email} onChange={handleChange} required />
                     </div>
                   </div>
-                  <div className="form-group" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginTop: '20px' }}>
+                  <div className="form-group" style={{ display: 'grid', gridTemplateColumns: 'var(--grid-cols-2, 1fr 1fr)', gap: '20px', marginTop: '20px' }}>
                     <div>
                       <label htmlFor="phone">Phone Number</label>
                       <input type="tel" id="phone" className="form-control" value={formData.phone} onChange={handleChange} required />

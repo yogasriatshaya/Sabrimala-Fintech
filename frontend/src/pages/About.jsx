@@ -133,7 +133,7 @@ function About() {
       {/* Mission & Vision */}
       <section className="section">
         <div className="container">
-          <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', gap: '50px' }}>
+          <div className="grid" style={{ gridTemplateColumns: 'var(--grid-cols-2, 1fr 1fr)', gap: '50px' }}>
             <div className="card" style={{ borderLeft: '5px solid var(--secondary-blue)' }}>
               <div className="card-icon" style={{ background: 'rgba(37, 99, 235, 0.1)', color: 'var(--secondary-blue)' }}>
                 <Target size={32} />
@@ -156,7 +156,7 @@ function About() {
       {/* Profile & Values */}
       <section className="section section-light">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '50px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'var(--grid-cols-2, 1fr 1fr)', gap: '50px', alignItems: 'center' }}>
             <div>
               <h2 style={{ marginBottom: '20px', color: 'var(--primary-blue)' }}>Who We Are</h2>
               <p>Sabrimala Fintech Private Limited is an RBI-registered Non-Banking Financial Company (NBFC). We operate primarily in underserved rural and semi-urban areas, bridging the credit gap for micro, small, and medium enterprises (MSMEs) who lack access to traditional banking channels.</p>

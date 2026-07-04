@@ -139,7 +139,7 @@ function Dashboard({ user, onLogout }) {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '25px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'var(--grid-cols-2, 1fr 1fr)', gap: '20px', marginBottom: '25px' }}>
               <div>
                 <span style={{ fontSize: '0.8rem', color: '#6b7280', display: 'block', marginBottom: '4px' }}>Disbursed</span>
                 <span style={{ fontSize: '1.25rem', fontWeight: '600', color: 'var(--text-main)' }}>₹{activeLoan.amountDisbursed.toLocaleString()}</span>
@@ -236,7 +236,7 @@ function Dashboard({ user, onLogout }) {
         {/* Quick Actions & Recent Transactions Grid */}
         <div style={{ 
           display: 'grid', 
-          gridTemplateColumns: '2fr 1fr', 
+          gridTemplateColumns: 'var(--grid-cols-2-1, 2fr 1fr)', 
           gap: '30px',
           alignItems: 'start',
           flexWrap: 'wrap'
@@ -246,20 +246,14 @@ function Dashboard({ user, onLogout }) {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            style={{ 
-              backgroundColor: 'white', 
-              borderRadius: '16px', 
-              padding: '30px', 
-              boxShadow: '0 10px 30px rgba(0,0,0,0.03)',
-              border: '1px solid rgba(0,0,0,0.04)'
-            }}
+            className="dashboard-card"
           >
             <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.3rem', color: 'var(--text-main)', marginBottom: '20px', marginTop: 0 }}>
               Recent Transactions
             </h3>
             
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+            <div className="desktop-transactions-table" style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', minWidth: '560px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid #F3F4F6', color: '#6b7280' }}>
                     <th style={{ padding: '12px 10px', fontWeight: '500' }}>Date</th>
@@ -293,6 +287,39 @@ function Dashboard({ user, onLogout }) {
                 </tbody>
               </table>
             </div>
+
+            <div className="mobile-transactions-list">
+              {transactions.map((txn, index) => (
+                <div key={index} style={{ 
+                  padding: '15px 0', 
+                  borderBottom: '1px solid #F3F4F6', 
+                  display: 'flex', 
+                  flexDirection: 'column', 
+                  gap: '8px' 
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontWeight: '600', color: 'var(--text-main)', fontSize: '0.95rem' }}>{txn.type}</span>
+                    <span style={{ fontWeight: '700', color: 'var(--text-main)', fontSize: '1rem' }}>₹{txn.amount.toLocaleString()}</span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ color: '#6b7280', fontSize: '0.8rem', fontFamily: 'monospace' }}>{txn.id}</span>
+                    <span style={{ 
+                      color: '#16A34A', 
+                      backgroundColor: '#DCFCE7', 
+                      padding: '2px 8px', 
+                      borderRadius: '9999px',
+                      fontSize: '0.7rem',
+                      fontWeight: '600'
+                    }}>
+                      {txn.status}
+                    </span>
+                  </div>
+                  <div style={{ color: '#9ca3af', fontSize: '0.75rem' }}>
+                    {txn.date}
+                  </div>
+                </div>
+              ))}
+            </div>
           </motion.div>
 
           {/* Quick Actions Panel */}
@@ -300,12 +327,8 @@ function Dashboard({ user, onLogout }) {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
+            className="dashboard-card"
             style={{ 
-              backgroundColor: 'white', 
-              borderRadius: '16px', 
-              padding: '30px', 
-              boxShadow: '0 10px 30px rgba(0,0,0,0.03)',
-              border: '1px solid rgba(0,0,0,0.04)',
               display: 'flex',
               flexDirection: 'column',
               gap: '15px'

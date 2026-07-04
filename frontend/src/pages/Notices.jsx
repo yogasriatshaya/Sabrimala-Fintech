@@ -128,7 +128,7 @@ function Notices() {
           {loading ? (
             <p style={{ textAlign: 'center' }}>Loading notices & publications...</p>
           ) : (
-            <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', gap: '50px' }}>
+            <div className="grid" style={{ gridTemplateColumns: 'var(--grid-cols-2, 1fr 1fr)', gap: '50px' }}>
               
               {/* Notices Column */}
               <div>

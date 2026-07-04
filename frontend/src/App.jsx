@@ -93,10 +93,6 @@ function App() {
         <header className="header" style={{ backgroundColor: 'var(--bg-color)', backdropFilter: 'none', borderBottom: '1px solid var(--border-color)', borderTop: 'none', boxShadow: 'none' }}>
           <nav className="nav-container" style={{ height: '80px' }}>
             <Link to="/" className="logo" onClick={() => setMobileMenuOpen(false)} style={{ gap: '12px' }}>
-              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="3" y="3" width="26" height="26" rx="6" stroke="var(--text-main)" strokeWidth="3" />
-                <path d="M 10 12 L 22 12 M 10 16 L 22 16 M 10 20 L 22 20" stroke="var(--text-main)" strokeWidth="2.5" />
-              </svg>
               <div className="logo-text" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', borderBottom: '2px solid var(--text-main)' }}>Sabrimala Fintech</div>
             </Link>
             
@@ -104,12 +100,45 @@ function App() {
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
             
-            <div className={`nav-links ${mobileMenuOpen ? 'active' : ''}`} style={{ gap: '30px' }}>
+            <div className={`nav-links ${mobileMenuOpen ? 'active' : ''}`}>
               <NavLink to="/about" onClick={() => setMobileMenuOpen(false)}>About</NavLink>
               <NavLink to="/products" onClick={() => setMobileMenuOpen(false)}>Loans</NavLink>
               <NavLink to="/#how" onClick={() => setMobileMenuOpen(false)}>How it works</NavLink>
               <NavLink to="/fair-practice-code" onClick={() => setMobileMenuOpen(false)}>Eligibility</NavLink>
               <NavLink to="/contact" onClick={() => setMobileMenuOpen(false)}>FAQ</NavLink>
+              <div className="mobile-header-actions">
+                {user ? (
+                  <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)} style={{ 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    gap: '8px', 
+                    textDecoration: 'none', 
+                    color: 'var(--text-main)', 
+                    fontWeight: '500',
+                    fontSize: '0.95rem',
+                    justifyContent: 'center'
+                  }}>
+                    <div style={{ 
+                      width: '32px', 
+                      height: '32px', 
+                      borderRadius: '50%', 
+                      backgroundColor: 'var(--accent-gold)', 
+                      color: 'white', 
+                      display: 'flex', 
+                      alignItems: 'center', 
+                      justifyContent: 'center',
+                      fontWeight: 'bold',
+                      fontSize: '0.8rem'
+                    }}>
+                      {user.avatar || 'U'}
+                    </div>
+                    <span>{user.name}</span>
+                  </Link>
+                ) : (
+                  <Link to="/login" className="btn btn-outline" onClick={() => setMobileMenuOpen(false)} style={{ padding: '10px 24px', fontSize: '0.95rem', borderRadius: '9999px', border: '1px solid #E5E7EB', color: '#111827', width: '100%', textAlign: 'center' }}>Log in</Link>
+                )}
+                <Link to="/#calculator" className="btn btn-primary" onClick={() => setMobileMenuOpen(false)} style={{ padding: '10px 24px', fontSize: '0.95rem', borderRadius: '9999px', backgroundColor: '#111827', color: 'white', border: 'none', width: '100%', textAlign: 'center' }}>Check my rate</Link>
+              </div>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }} className="header-actions">
@@ -169,7 +198,7 @@ function App() {
           <div className="container">
             <div className="footer-grid">
               <div className="footer-col">
-                <div className="logo" style={{ marginBottom: '20px' }}>
+                <div className="footer-logo" style={{ marginBottom: '20px' }}>
                   <LogoIcon />
                   <div className="logo-text-wrapper">
                     <div className="logo-text" style={{ color: 'white' }}>Sabrimala Fintech</div>

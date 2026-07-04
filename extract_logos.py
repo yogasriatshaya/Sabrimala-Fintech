@@ -1,13 +1,15 @@
 # pyrefly: ignore [missing-import]
-import cv2
-import numpy as np
+import cv2  # type: ignore
+import numpy as np  # type: ignore
 import os
 
-# Create output dir
-out_dir = r"d:\sabrimala\frontend\public\images\logos"
+# Create output dir (relative to this script's location)
+script_dir = os.path.dirname(os.path.abspath(__file__))
+out_dir = os.path.join(script_dir, "frontend", "public", "images", "logos")
 os.makedirs(out_dir, exist_ok=True)
 
-img_path = r"C:\Users\DELL\.gemini\antigravity-ide\brain\bd6b1543-2d38-447b-92f3-3bbc05d094b2\media__1780417442859.png"
+# Mac equivalent of original source image path (update to matching logo sheet image path)
+img_path = os.path.expanduser("~/.gemini/antigravity-ide/brain/bd6b1543-2d38-447b-92f3-3bbc05d094b2/media__1780417442859.png")
 img = cv2.imread(img_path)
 
 if img is None:
