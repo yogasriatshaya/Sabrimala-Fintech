@@ -408,65 +408,65 @@ function Home() {
             <div style={{ height: '1px', backgroundColor: 'rgba(0,0,0,0.1)', width: '100%' }}></div>
 
             {/* Entry 01 */}
-            <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '20px', padding: '30px 0', borderBottom: '1px solid rgba(0,0,0,0.1)' }}>
-              <div style={{ color: 'var(--accent-gold)', fontSize: '0.8rem', letterSpacing: '1px', fontWeight: '600', fontFamily: 'monospace' }}>
+            <div className="how-step-row">
+              <div className="how-step-badge">
                 ENTRY 01
               </div>
-              <div style={{ maxWidth: '550px' }}>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.3rem', marginBottom: '8px', color: 'var(--text-main)' }}>Apply</h3>
-                <p style={{ color: '#4b5563', lineHeight: '1.6', fontSize: '0.95rem', margin: 0 }}>
+              <div className="how-step-content">
+                <h3>Apply</h3>
+                <p>
                   Tell us the amount and purpose. No documents required to see your estimate.
                 </p>
               </div>
-              <div style={{ textAlign: 'right', fontFamily: 'monospace', fontSize: '0.8rem', color: '#4b5563' }}>
+              <div className="how-step-time">
                 Day 0 - ~5 min
               </div>
             </div>
 
             {/* Entry 02 */}
-            <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '20px', padding: '30px 0', borderBottom: '1px solid rgba(0,0,0,0.1)' }}>
-              <div style={{ color: 'var(--accent-gold)', fontSize: '0.8rem', letterSpacing: '1px', fontWeight: '600', fontFamily: 'monospace' }}>
+            <div className="how-step-row">
+              <div className="how-step-badge">
                 ENTRY 02
               </div>
-              <div style={{ maxWidth: '550px' }}>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.3rem', marginBottom: '8px', color: 'var(--text-main)' }}>Get your rate</h3>
-                <p style={{ color: '#4b5563', lineHeight: '1.6', fontSize: '0.95rem', margin: 0 }}>
+              <div className="how-step-content">
+                <h3>Get your rate</h3>
+                <p>
                   A soft credit check returns your personalized APR, term options, and full cost breakdown.
                 </p>
               </div>
-              <div style={{ textAlign: 'right', fontFamily: 'monospace', fontSize: '0.8rem', color: '#4b5563' }}>
+              <div className="how-step-time">
                 Instantly
               </div>
             </div>
 
             {/* Entry 03 */}
-            <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '20px', padding: '30px 0', borderBottom: '1px solid rgba(0,0,0,0.1)' }}>
-              <div style={{ color: 'var(--accent-gold)', fontSize: '0.8rem', letterSpacing: '1px', fontWeight: '600', fontFamily: 'monospace' }}>
+            <div className="how-step-row">
+              <div className="how-step-badge">
                 ENTRY 03
               </div>
-              <div style={{ maxWidth: '550px' }}>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.3rem', marginBottom: '8px', color: 'var(--text-main)' }}>Verify</h3>
-                <p style={{ color: '#4b5563', lineHeight: '1.6', fontSize: '0.95rem', margin: 0 }}>
+              <div className="how-step-content">
+                <h3>Verify</h3>
+                <p>
                   Confirm income and identity. Most applicants upload documents directly from their bank.
                 </p>
               </div>
-              <div style={{ textAlign: 'right', fontFamily: 'monospace', fontSize: '0.8rem', color: '#4b5563' }}>
+              <div className="how-step-time">
                 Day 0-1
               </div>
             </div>
 
             {/* Entry 04 */}
-            <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '20px', padding: '30px 0', borderBottom: '1px solid rgba(0,0,0,0.1)' }}>
-              <div style={{ color: 'var(--accent-gold)', fontSize: '0.8rem', letterSpacing: '1px', fontWeight: '600', fontFamily: 'monospace' }}>
+            <div className="how-step-row">
+              <div className="how-step-badge">
                 ENTRY 04
               </div>
-              <div style={{ maxWidth: '550px' }}>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.3rem', marginBottom: '8px', color: 'var(--text-main)' }}>Get funded</h3>
-                <p style={{ color: '#4b5563', lineHeight: '1.6', fontSize: '0.95rem', margin: 0 }}>
+              <div className="how-step-content">
+                <h3>Get funded</h3>
+                <p>
                   Accept your offer and funds are sent to your account, no branch visit needed.
                 </p>
               </div>
-              <div style={{ textAlign: 'right', fontFamily: 'monospace', fontSize: '0.8rem', color: '#4b5563' }}>
+              <div className="how-step-time">
                 Day 1-2
               </div>
             </div>

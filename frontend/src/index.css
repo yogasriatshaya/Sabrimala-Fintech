@@ -905,6 +905,21 @@ p { color: var(--text-muted); margin-bottom: 1rem; }
     display: flex !important;
     flex-direction: column;
   }
+
+  .how-step-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px 0;
+  }
+
+  .how-step-badge {
+    margin-bottom: 2px;
+  }
+
+  .how-step-time {
+    text-align: left;
+    margin-top: 4px;
+  }
 }
 
 .dashboard-card {
@@ -921,6 +936,47 @@ p { color: var(--text-muted); margin-bottom: 1rem; }
 
 .mobile-transactions-list {
   display: none;
+}
+
+.how-step-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 120px;
+  gap: 20px;
+  padding: 30px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.how-step-badge {
+  color: var(--accent-gold);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  font-weight: 600;
+  font-family: monospace;
+}
+
+.how-step-content {
+  max-width: 550px;
+}
+
+.how-step-content h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.how-step-content p {
+  color: #4b5563;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.how-step-time {
+  text-align: right;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #4b5563;
 }
 
 /* Modal Overlay & Content */
