@@ -92,8 +92,9 @@ function App() {
         {/* Header Navigation */}
         <header className="header" style={{ backgroundColor: 'var(--bg-color)', backdropFilter: 'none', borderBottom: '1px solid var(--border-color)', borderTop: 'none', boxShadow: 'none' }}>
           <nav className="nav-container" style={{ height: '80px' }}>
-            <Link to="/" className="logo" onClick={() => setMobileMenuOpen(false)} style={{ gap: '12px' }}>
-              <div className="logo-text" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', borderBottom: '2px solid var(--text-main)' }}>Sabrimala Fintech</div>
+            <Link to="/" className="logo" onClick={() => setMobileMenuOpen(false)} style={{ gap: '12px', display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+              <LogoIcon />
+              <div className="logo-text" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', borderBottom: '2px solid var(--text-main)', color: 'var(--text-main)' }}>Sabrimala Fintech</div>
             </Link>
             
             <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
@@ -105,7 +106,7 @@ function App() {
               <NavLink to="/products" onClick={() => setMobileMenuOpen(false)}>Loans</NavLink>
               <NavLink to="/#how" onClick={() => setMobileMenuOpen(false)}>How it works</NavLink>
               <NavLink to="/fair-practice-code" onClick={() => setMobileMenuOpen(false)}>Eligibility</NavLink>
-              <NavLink to="/contact" onClick={() => setMobileMenuOpen(false)}>FAQ</NavLink>
+              <NavLink to="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</NavLink>
               <div className="mobile-header-actions">
                 {user ? (
                   <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)} style={{ 

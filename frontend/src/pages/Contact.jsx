@@ -62,7 +62,12 @@ function Contact() {
               <div className="contact-info-icon"><MapPin size={24} /></div>
               <div>
                 <h4 style={{ fontSize: '1.1rem', marginBottom: '5px' }}>Headquarters</h4>
-                <p style={{ color: 'var(--text-muted)' }}>Plot No. XYZ, Saheed Nagar,<br />Bhubaneswar, Odisha - 751007, India</p>
+                <p style={{ color: 'var(--text-muted)' }}>
+                  Plot No - 21/361, 3rd Floor,<br />
+                  Naugaon Square, Nuagaon Road,<br />
+                  Behind Indian Oil Petrol Pump, Lingipur,<br />
+                  Bhubaneswar, Odisha - 751002
+                </p>
               </div>
             </div>
 
@@ -80,6 +85,19 @@ function Contact() {
                 <h4 style={{ fontSize: '1.1rem', marginBottom: '5px' }}>Email Us</h4>
                 <p style={{ color: 'var(--text-muted)' }}>contact@sabrimalafintech.com<br />sabrimalafpl@gmail.com</p>
               </div>
+            </div>
+
+            {/* Google Map Embed */}
+            <div style={{ marginTop: '30px' }}>
+              <iframe 
+                title="Sabrimala Fintech Corporate Office Map"
+                src="https://maps.google.com/maps?q=Plot%20No%2021/361,%20Lingipur,%20Bhubaneswar,%20Odisha%20751002&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                width="100%" 
+                height="220" 
+                style={{ border: 0, borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.05)' }} 
+                allowFullScreen="" 
+                loading="lazy"
+              ></iframe>
             </div>
           </div>
 
